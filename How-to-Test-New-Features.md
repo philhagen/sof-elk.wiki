@@ -15,3 +15,8 @@ sudo sof-elk-update.sh
 ```
 
 This will pull the latest updates from the selected branch, then activate them per standard platform functionality.
+
+At this point, load sample/test data as you normally would.  If things don't look right, logs may be needed.  If so, the following **might** be needed, but since these can get quite large, please do not simply paste or send them in their entirety.  Most likely, there will be a handful of lines that are most useful.
+
+- `/var/log/logstash-plain.log`
+- `/var/log/elasticsearch/elasticsearch.log`
