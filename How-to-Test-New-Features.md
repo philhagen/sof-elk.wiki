@@ -13,7 +13,7 @@ When new material is ready to be tested, an indication to this effect will be ma
     ```bash
     cd /usr/local/sof-elk/
     sudo git checkout <%BRANCH_INDICATED_IN_ISSUE%>
-    sudo sof-elk-update.sh
+    sudo sof-elk_update.sh
     ```
 
 This will pull the latest updates from the specified branch, then activate them per standard platform functionality.
