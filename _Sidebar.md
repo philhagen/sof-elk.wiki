@@ -3,5 +3,5 @@
 - [[Home]]
 - [[Virtual Machine README]]
     - [CHANGELOG](Virtual-Machine-CHANGELOG)
-= [[Ansible README]]
+- [[Ansible README]]
 - [[How to Test New Features]]
