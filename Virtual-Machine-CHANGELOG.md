@@ -1,5 +1,15 @@
 This page includes major changes implemented with each new virtual machine release.  Most changes do not require a new virtual machine release, as they can often be added in-place with the built-in updater process.  However, system-level changes such as upgrades to major components, fundamental changes in the platform's setup, etc, will only be available with a new virtual machine.  Each new virtual machine released is paired with a git branch named `public/v*`, where `*` is the date of release.  For example: `public/v20230623`.
 
+* Future release TBD:
+    * Updated to all ES 8.10.4 components
+    * Updated nfdump to 1.7.2 ([#287](https://github.com/philhagen/sof-elk/issues/287))
+    * Increased Logstash's thread stack size to 4MB ([#299](https://github.com/philhagen/sof-elk/issues/299))
+    * Parser updates:
+        * Zeek JSON logs for conn.log, dns.log, files.log
+        * Additional GWS log types
+        * Fixed Azure log parsing
+    * Moved documentation-type content (such as this changelog) to GH Wiki
+    * All CentOS 7 updates applied as of 2023-11-04
 * Update: 2023-06-23: Fixes a few errors that slipped through previous day's release
     * Fixes file naming and cleanup of pre-staged GeoIP databases
     * Optimizes Elasticsearch outputs into one stanza
@@ -15,7 +25,7 @@ This page includes major changes implemented with each new virtual machine relea
     * Moved all ES templates to composed templates instead of legacy ones
     * Elastalert has been removed because it is not compatible with the newest ES components and Elastalert2 is not yet usable
     * Added specific login screen for Ansible-built instances
-    * ELB log format from bedangSen #262
+    * ELB log format from bedangSen ([#262](https://github.com/philhagen/sof-elk/issues/262))
     * Initial parser for k8s logs with help from jamesjroddie #268
     * Updated geoipupdate to 4.10.0 due to old license key format deprecation
 * Update: 2022-10-25: Upgraded to ES 7.17.7 components, integrated upstream parsers
