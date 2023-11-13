@@ -1,9 +1,6 @@
-
-## SOF-ELK<sup>&reg;</sup> Ansible Build Instructions
-
 These are the steps used to create a SOF-ELK instance from scratch.  These steps are a good starting point for those wishing to deploy their own SOF-ELK capabilities via these Ansible playbooks.  Obviously, you'd need to adjust these instructions to your environment and platform.
 
-### Building a public release of the VM
+## Building a public release of the VM
 
 1. Virtual Machine configuration (only applicable if installing to virtual machine)
     - Name: `FOR572 SOF-ELK`
@@ -75,7 +72,7 @@ These are the steps used to create a SOF-ELK instance from scratch.  These steps
     - Ensure the VMware Workstation/Fusion interface does not have the VM selected as 
     - Only include `.vmx` and `*.vmdk` files
 
-### Course-specific Version Preparation
+## Course-specific Version Preparation
 
 1. Remove public sample evidence files and load course-specific ones.  For FOR572:
     - Lab 2.3 (Logs)
