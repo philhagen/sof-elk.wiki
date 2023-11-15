@@ -1,7 +1,7 @@
 This page includes major changes implemented with each new virtual machine release.  Most changes do not require a new virtual machine release, as they can often be added in-place with the built-in updater process.  However, system-level changes such as upgrades to major components, fundamental changes in the platform's setup, etc, will only be available with a new virtual machine.  Each new virtual machine released is paired with a git branch named `public/v*`, where `*` is the date of release.  For example: `public/v20230623`.
 
 * Future release TBD:
-    * Updated to all ES 8.10.4 components
+    * Updated to all ES 8.11.1 components
     * Updated nfdump to 1.7.2 ([#287](https://github.com/philhagen/sof-elk/issues/287))
     * Increased Logstash's thread stack size to 4MB ([#299](https://github.com/philhagen/sof-elk/issues/299))
     * Parser updates:
