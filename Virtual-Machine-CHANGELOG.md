@@ -5,10 +5,11 @@ This page includes major changes implemented with each new virtual machine relea
     * Updated nfdump to 1.7.2 ([#287](https://github.com/philhagen/sof-elk/issues/287))
     * Increased Logstash's thread stack size to 4MB ([#299](https://github.com/philhagen/sof-elk/issues/299))
     * Parser updates:
-        * Zeek JSON logs for conn.log, dns.log, files.log
+        * Zeek JSON logs for `conn.log`, `dns.log`, `files.log`
         * Additional GWS log types
         * Fixed Azure log parsing
-    * Moved documentation-type content (such as this changelog) to GH Wiki
+    * Moved documentation-type content (such as READMEs, HOWTOs, and this changelog) to GH Wiki
+    * Merged `/` and `/home/` filesystems to make loading large data files easier ([#258](https://github.com/philhagen/sof-elk/issues/258))
     * All CentOS 7 updates applied as of 2023-11-15
 * Update: 2023-06-23: Fixes a few errors that slipped through previous day's release
     * Fixes file naming and cleanup of pre-staged GeoIP databases
