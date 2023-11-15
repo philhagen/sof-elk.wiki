@@ -7,7 +7,6 @@ The VM is provided as a community resource but is covered at varying depths in t
 
 * [SANS FOR572, Advanced Network Forensics and Analysis](https://for572.com/course)
 * [SANS FOR509, Cloud Forensics and Incident Response](https://for572.com/for509)
-* [SANS SEC555, SIEM with Tactical Analysis](https://for572.com/sec555)
 * [SANS SEC501, Advanced Security Essentials - Enterprise Defender](https://for572.com/sec501)
 
 All parsers and dashboards for this VM are now maintained [in the project's Github repository](https://for572.com/sof-elk-git).
