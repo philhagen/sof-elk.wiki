@@ -9,24 +9,24 @@ This page includes major changes implemented with each new virtual machine relea
         * Additional GWS log types
         * Fixed Azure log parsing
     * Moved documentation-type content (such as this changelog) to GH Wiki
-    * All CentOS 7 updates applied as of 2023-11-04
+    * All CentOS 7 updates applied as of 2023-11-15
 * Update: 2023-06-23: Fixes a few errors that slipped through previous day's release
     * Fixes file naming and cleanup of pre-staged GeoIP databases
     * Optimizes Elasticsearch outputs into one stanza
-    * Moves all *.asnstr fields to runtime field mappings
+    * Moves all `*.asnstr` fields to runtime field mappings
 * Update: 2023-06-22: Upgraded to ES 8.8.1 components, ships with outdated but usable GeoIP database files
     * Updated to all ES 8.8.1 components
     * All CentOS 7 updates applied as of 2023-06-23
-    * Ships with the final version of MaxMind GeoIP database files from the old license structure that doesn't require an account #279 and #280
-    * Notify on login when a new public/community edition VM is released #159
+    * Ships with the final version of MaxMind GeoIP database files from the old license structure that doesn't require an account ([#279](https://github.com/philhagen/sof-elk/issues/279) and [#280](https://github.com/philhagen/sof-elk/issues/280))
+    * Notify on login when a new public/community edition VM is released ([#159](https://github.com/philhagen/sof-elk/issues/159))
 * MAJOR Update: 2023-03-29: Upgraded to ES 8.6.2 components, upstream parsers
     * Updated to all ES 8.6.2 components, including Ansible playbooks, configuration files, APIs, etc.
     * All CentOS 7 updates applied as of 2023-03-29
     * Moved all ES templates to composed templates instead of legacy ones
     * Elastalert has been removed because it is not compatible with the newest ES components and Elastalert2 is not yet usable
     * Added specific login screen for Ansible-built instances
-    * ELB log format from bedangSen ([#262](https://github.com/philhagen/sof-elk/issues/262))
-    * Initial parser for k8s logs with help from jamesjroddie #268
+    * ELB log format from [bedangSen](https://github.com/bedangSen) ([#262](https://github.com/philhagen/sof-elk/issues/262))
+    * Initial parser for k8s logs with help from [jamesjroddie](https://github.com/jamesjroddie) ([#268](https://github.com/philhagen/sof-elk/issues/268))
     * Updated geoipupdate to 4.10.0 due to old license key format deprecation
 * Update: 2022-10-25: Upgraded to ES 7.17.7 components, integrated upstream parsers
     * Updated all Elastic Stack components to 7.17.7
@@ -37,7 +37,7 @@ This page includes major changes implemented with each new virtual machine relea
     * Updated all Elastic Stack components to 7.15.0
     * Dashboards adjusted for ES 7.15.0
     * All CentOS 7 updates applied as of 2021-10-06
-    * LOTS of cloud platform logs are parsed.  Various AWS, GCP, and Azure logs are all handled.  Several of these require helper scripts (aws-cloudtrail2sof-elk.py, aws-vpcflow2sof-elk.sh, and azure-vpcflow2sof-elk.py).  More documentation on these is pending.
+    * LOTS of cloud platform logs are parsed.  Various AWS, GCP, and Azure logs are all handled.  Several of these require helper scripts (`aws-cloudtrail2sof-elk.py`, `aws-vpcflow2sof-elk.sh`, and `azure-vpcflow2sof-elk.py`).  More documentation on these is pending.
     * Added cloud CLI libraries for AWS, GCP, and Azure
     * All dashboards default to KQL instead of Lucene
     * Better handling of GeoIP database download, installation, and updates
@@ -106,7 +106,7 @@ This page includes major changes implemented with each new virtual machine relea
 * Update: 2015-03-20
     * Modified the embedded ElasticSearch server configuration to mitigate CVE-2015-1427 by disabling the Groovy scripting engine.
 * Update: 2015-01-01
-    * Modified the Kibana configuration so the for572.json dashboard is REALLY loaded as the default.
+    * Modified the Kibana configuration so the `for572.json` dashboard is REALLY loaded as the default.
     * Updated all packages
 * Update: 2014-12-18
     * Corrected a Squid log parsing error
