@@ -10,7 +10,7 @@ SOF-ELK will parse a number of the growing set of reports that KAPE generates.  
 - [MFTECmd](https://github.com/EricZimmerman/MFTECmd): Parses $MFT from NTFS file systems
   - Version supported: v0.4.4.2
   - Required filename: `*_MFTECmd*_Output.json`
-- [EvtxECmd](https://github.com/EricZimmerman/EvtxECmd): Parses Microsoft Windows Event Log files
+- [EvtxECmd](https://github.com/EricZimmerman/evtx): Parses Microsoft Windows Event Log files
   - Version supported: v0.4.5.2
   - Required filename: `*_EvtxECmd_Output.json`
 
