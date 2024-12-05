@@ -7,6 +7,7 @@ The VM is provided as a community resource but is covered at varying depths in t
 
 * [SANS FOR572, Advanced Network Forensics and Analysis](https://for572.com/course)
 * [SANS FOR509, Cloud Forensics and Incident Response](https://for572.com/for509)
+* [SANS FOR589, Cybercrime Intelligence](https://for572.com/for589)
 
 The VM is also used in the following courseware and/or other instructional materials:
 
