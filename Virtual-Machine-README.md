@@ -3,11 +3,12 @@
 ## Background
 
 This page contains details for the SOF-ELK® (Security Operations and Forensics Elasticsearch, Logstash, Kibana) VM.
-The VM is provided as a community resource but is covered at varying depths in the following SANS courses:
+The VM is provided as a community resource but is covered at varying depths in the following SANS courses and workshops:
 
 * [SANS FOR572, Advanced Network Forensics and Analysis](https://for572.com/course)
 * [SANS FOR509, Cloud Forensics and Incident Response](https://for572.com/for509)
 * [SANS FOR589, Cybercrime Intelligence](https://for572.com/for589)
+* [SANS Aviata Cloud Solo Flight Challenge](https://for572.com/aviata)
 
 The VM is also used in the following courseware and/or other instructional materials:
 
