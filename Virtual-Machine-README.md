@@ -18,22 +18,31 @@ All parsers and dashboards for this VM are now maintained [in the project's Gith
 
 ## Download
 
-The latest version of the VM itself is always available at [https://for572.com/sof-elk-vm](https://for572.com/sof-elk-vm).
+The latest version of the VM itself is available using the links below:
+* x86 version for Intel-based processors: [https://for572.com/sof-elk-x86-vm](https://for572.com/sof-elk-x86-vm)
+* ARM version for Apple M-series and other ARM processors: [https://for572.com/sof-elk-arm-vm](https://for572.com/sof-elk-arm-vm)
 
 ## Latest Distribution Vitals
 
 * Basic details on the distribution
-    * VM is a CentOS 7.9 base with all OS updates as of 2024-10-11
-    * Includes Elastic stack components v8.15.2
-    * Configuration files are from the "public/v20241011" branch of this Github repository
+    * VM is a Ubuntu 24.04 base with all OS updates as of 2024-12-17
+    * Includes Elastic stack components v8.17.0
+    * Configuration files are from the "public/v20241217" branch of this Github repository
 * Metadata
-    * Filename and size: `Public SOF-ELK v20241011.7z` (`2,456,956,798` bytes)
-    * MD5: `505b4f71ccfee6d97186bd29d7247625`
-    * SHA256: `a7ea2505d8396dde46110085d29bb079f6af33db6d348853b183031a6cce263f`
+    * x86 processor version
+        * Filename: `Public SOF-ELK x86 v20241217.7z`
+        * File size: `2,611,258,269` bytes
+        * MD5: `802a023e5bfa43f38e987ce73f8dab3b`
+        * SHA256: `1ebe82dd835a85f3bfe24a4eb8c25a4c6d1d3a5c700e9e99365e4ec6ce530b4e`
+    * ARM processor version
+        * Filename: `Public SOF-ELK ARM v20241217.7z`
+        * File size: `2,469,859,147` bytes
+        * MD5: `8dd0dec02104977e8f27f1f540a82dc1`
+        * SHA256: `8f4c274ddd4ca0e6fbd1f07cf190a6c06b1b00521bbbaa3b373c215c5f4a0e6f`
 
 ## General Information
 
-* The VM was created with VMware Fusion v13.6.0 and ships with virtual hardware v18.
+* The VM was created with VMware Fusion v13.6.1 and ships with virtual hardware v21.
     * If you're using an older version of VMware Workstation/Fusion/Player, you will likely need to convert the VM back to a previous version of the hardware.
     * Some VMware software provides this function via the GUI, or you may find the [free "VMware vCenter Converter" tool](https://www.vmware.com/products/cloud-infrastructure/converter) helpful.
 * The VM is deployed with the "NAT" network mode enabled
@@ -80,11 +89,13 @@ The latest version of the VM itself is always available at [https://for572.com/s
 * Open and boot the VM
 * Log into the VM with the `elk_user` credentials (see above)
     * Logging in via SSH recommended, but if using the console login and a non-US keyboard, run `sudo loadkeys uk`, replacing `uk` as needed for your local keyboard mapping
-* cd to one of the `/logstash/*/` directories as appropriate
-* Place files in this location (Mind the above warning about the year for syslog data.  Files must also be readable by the "logstash" user.)
+* `cd` to one of the `/logstash/*/` directories as appropriate
+* Place files in this location
+    * Mind the above warning about the year for syslog data.
 * Open the main Kibana dashboard using the Kibana URL shown in the pre-authentication screen, `http://<ip_address>:5601`
     * This dashboard gives a basic overview of what data has been loaded and how many records are present
-    * There are links to several stock dashboards on the left hand side
+    * Be sure to set the necessary time frame for your data
+    * There are several stock dashboards included at the link near the top of the Introduction dashboard
 * Wait for Logstash to parse the input files, load the appropriate dashboard URL, and start interacting with your data
 
 ## Ingesting Archived NetFlow
@@ -101,11 +112,18 @@ The latest version of the VM itself is always available at [https://for572.com/s
 
 ## Sample Data Included
 
-* Syslog data in `~elk_user/lab-2.3_source_evidence/`
-    * Unzip each of these files **into the `/logstash/syslog/` directory**, such as: `unzip -d /logstash/syslog/ ~elk_user/lab-2.3_source_evidence/<file>`
+* Syslog data in `~elk_user/sample_evidence/lab-2.3_source_evidence.zip`
+    * Unzip this file first, such as `cd ~elk_user/sample_evidence/ ; unzip lab-2.3_source_evidence.zip`
+    * Then unzip each of the resulting files **into the `/logstash/*/` subdirectory indicated below**, such as: `unzip -d /logstash/syslog/ ~elk_user/sample_evidence/lab-2.3_source_evidence/<file>`
+        * `proxy_squid_logs.zip`: `/logstash/httpd/`
+        * `proxy_system_logs.zip`: `/logstash/syslog/`
+        * `commonuse_windows_logs.zip`: `/logstash/syslog/`
+        * `muse_logs.zip`: `/logstash/syslog/`
+        * `fw-router_logs.zip`: `/logstash/syslog/`
     * Use the time frame `2013-06-08 15:00:00` to `2013-06-08 23:30:00` to examine this data.
-* NetFlow data in `~elk_user/lab-3.1_source_evidence/`
-    * Use the `nfdump2sof-elk.sh` script and write output **to the `/logstash/nfarch/` directory**, such as: `cd /home/elk_user/lab-3.1_source_evidence/ ; nfdump2sof-elk.sh -e 10.3.58.1 -r ~elk_user/lab-3.1_source_evidence/netflow/ -w /logstash/nfarch/lab-3.1_netflow.txt`
+* NetFlow data in `~elk_user/sample_evidence/lab-3.1_source_evidence.zip`
+    * Unzip this file first, such as `cd ~elk_user/sample_evidence/ ; unzip lab-3.1_source_evidence.zip`
+    * Then use the `nfdump2sof-elk.sh` script and write output **to the `/logstash/nfarch/` directory**, such as: `cd /home/elk_user/sample_evidence/lab-3.1_source_evidence/ ; nfdump2sof-elk.sh -e 10.3.58.1 -r netflow/ -w /logstash/nfarch/lab-3.1_netflow.txt`
     * Use the time frame `2012-04-02` to `2012-04-07` to examine this data.
 
 ## Credits and Special Thanks
@@ -126,7 +144,7 @@ This project continues in part due to the amazing support from a range of people
 * Bedang Sen: Documentation regarding building new parsers
 * Tony Knutson: Sample data for the KAPE, Snare, and Plaso parsers; Overall testing
 
-## Admin/Legal
+## Administrative and Legal Notes
 
 * This virtual appliance is provided "as is" with no express or implied warranty for accuracy or accessibility.  No support for the functionality the VM provides is offered outside of this document.
 * This virtual appliance includes GeoLite2 data created by MaxMind, available from <https://www.maxmind.com> and subject to the [GeoLite2 EULA](https://www.maxmind.com/en/geolite2/eula).  The included GeoIP database files are from December 17, 2019 and are covered by the previous MaxMind license that permitted redistribution of these files without collecting user contact information.  Installation of updated GeoIP databases should be accomplished by the included `/usr/local/sbin/geoip_bootstrap.sh` script.  This script also optionally enables scheduled automatic updates to the databases for Internet-connected systems.  [You can learn more about the GeoLite2 databases, as well as sign up for a free MaxMind account by clicking here](https://dev.maxmind.com/geoip/geoip2/geolite2/).

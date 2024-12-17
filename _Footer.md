@@ -1,1 +1,1 @@
-All content &copy;2023 Lewes Technology Consulting, LLC unless otherwise indicated.
+All content &copy;2025 Lewes Technology Consulting, LLC unless otherwise indicated.

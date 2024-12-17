@@ -1,5 +1,18 @@
-This page includes major changes implemented with each new virtual machine release.  Most changes do not require a new virtual machine release, as they can often be added in-place with the built-in updater process.  However, system-level changes such as upgrades to major components, fundamental changes in the platform's setup, etc, will only be available with a new virtual machine.  Each new virtual machine released is paired with a git branch named `public/v*`, where `*` is the date of release.  For example: `public/v20241011`.
+This page includes major changes implemented with each new virtual machine release.  Most changes do not require a new virtual machine release, as they can often be added in-place with the built-in updater process.  However, system-level changes such as upgrades to major components, fundamental changes in the platform's setup, etc, will only be available with a new virtual machine.  Each new virtual machine released is paired with a git branch named `public/v*`, where `*` is the date of release.  For example: `public/v20241217`.
 
+* Update: 2024-12-17: Ubuntu 24.04 base distribution
+    * It's here! This is the first release built on Ubuntu, which will be the standard base distribution going forward
+        * All Ansible build scripts and documentation have been updated to match this
+        * Largely, the SOF-ELK functionality itself is the same as v2024-10-11
+        * Notable missing pieces compared to the previous release before:
+            * Cerebro, domain_stats, and Elastalert have been removed, at least for now.  Hopefully, these will be re-added in the future when it's more feasible to incorporate them to Ubuntu 24.04
+    * There are now TWO VMs - one for x86 processors and (drumroll) one for ARM processors!!!
+        * THe Ansible build process will work for either architecture
+    * Updated all Elastic Stack components to 8.17.0
+    * All operating system updates as of 2024-12-17 have been applied
+    * Several dashboards have been updated to reflect the ECS naming from the previous release
+    * The Introduction dashboard has been streamlined and now better reflects all data loaded to Elasticsearch via an `all-records` Kibana data view that includes all indices
+    * All sources of Windows Event Log data (Snare, Plaso, and KAPE) are stored in the `evtxlogs` index so they can be addressed together in the dashboard or Discover application
 * MAJOR Update: 2024-10-11: All components updated to use ECS-based fields
     * **NOTE: This will be the LAST update to use CentOS as a base distribution.  Future release will be based on Ubuntu LTS.**  (See [#292](https://github.com/philhagen/sof-elk/issues/292)).
     * Updated all Elastic Stack components to version 8.15.2
