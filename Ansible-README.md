@@ -56,10 +56,11 @@ These are the steps used to create a SOF-ELK instance from scratch.  These steps
 3. Log in as the `ansible` user
     - `sudo apt -y install ansible git`
     - `git clone https://github.com/philhagen/sof-elk /tmp/sof-elk`
-    - Change to the desired branch in the cloned repository, e.g. `public/v20200229`.  This branch will be the same as what is deployed in the completed installation.
+    - Change to the desired branch in the cloned repository, e.g. `public/v20241217`, which is the current version and matches these instructions.  This branch will be the same as what is deployed in the completed installation.
         - `cd /tmp/sof-elk/`
-        - `git checkout public/v20200229`
-    - `ansible-playbook -K -i 127.0.0.1, --connection=local /tmp/sof-elk/ansible/sof-elk_single_vm.yml`
+        - `git checkout public/v20241217`
+    - An Ansible inventory file is provided if you wish to build a single instance with all of the various components co-installed to one VM/system.  If you have a more elaborate environment that in any way differs from the single-host model, you'll need to create an appropriate inventory file, which is beyond the scope of this documentation.
+    - `ansible-playbook -K -i /tmp/sof-elk/ansible/local_build.yml /tmp/sof-elk/ansible/sof-elk_single_vm.yml`
         - Provide the `ansible` user's password at the `BECOME password:` prompt
         - Determine if you want to install your own MaxMind GeoIP databases
             - By default, the installation includes December 2022 databases, which have an appropriate license for distribution.
@@ -75,14 +76,10 @@ These are the steps used to create a SOF-ELK instance from scratch.  These steps
 
 **NOTE: These steps are NOT required for a typical VM build.  These are only used for VMs used in SANS courses.**
 
-1. Change to a `class/aaa123/v*` branch
-2. Remove public sample evidence files and load course-specific ones.
-    - For FOR572:
-        - Lab 2.3 (Logs)
-        - Lab 3.1 (NetFlow) - load with `nfdump2sof-elk.sh` script, as indicated in lab text.  Adjust background in lab instructions to match if needed.
-3. If required by the course, integrate the Electronic Workbook per standard procedures
-    - This will include installing `httpd`, `nc`, and likely some other supporting packages
-4. Customize `/etc/issue.prep` so the course this is built for is first in the list
+1. Change the sequence for Step 3 above to the following:
+    - Change to a `class/aaa123/v*` branch
+    - Run `ansible-playbook -K -i /tmp/sof-elk/ansible/local_build.yml -e "course_build=aaa123 course_version=Z99" /tmp/sof-elk/ansible/sof-elk_single_vm.yml` (altering course_build and course_version values as needed)
+2. After step 4 above, perform any course-specific steps needed to stage evidence files, pre-load data, etc.
 
 ## Finalization Steps
 
