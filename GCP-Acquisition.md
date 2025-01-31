@@ -77,3 +77,6 @@ Adjust the `freshness` parameter to retrieve more or fewer logs. You can also wr
 There are two other buckets that will contain logs. These buckets exist at many different levels (org, folder, project) and aren’t consolidated.  These buckets are called `_Required` and `_Default`. 
 
 Beyond the Google documentation, the [SANS FOR509](https://for509.com/course) course is recommended to gain an in-depth understanding of cloud logging (including Azure, AWS, and Google).
+
+----
+Content on this page originally created by Pierre Lidome, FOR509 co-author.
