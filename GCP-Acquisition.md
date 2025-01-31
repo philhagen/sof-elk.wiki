@@ -27,9 +27,7 @@ Our goal is to consolidate all logs, so we will be creating these log routers ar
 
 The key setting is to ensure the `includes child resources` setting is `Yes` and to set an appropriate inclusion and/or exclusion filter.
 
-### Sink settings for the VPC flow logs
-
-**Sink details**
+### Sink details for the VPC flow logs
 
 - **Name**: **`VPCFlowLogs`**
 - Resource Name: `organizations/<redacted>/sinks/VPCFlowLogs`
@@ -42,9 +40,7 @@ The key setting is to ensure the `includes child resources` setting is `Yes` and
 - **Inclusion filter**: **`log_id("compute.googleapis.com/vpc_flows")`**
 - Exclusion filter(s): `None`
 
-### Sing settings for all other GCP logs
-
-**Sink details**
+### Sink details for all other GCP logs
 
 - **Name**: **`XConOrgLogs`**
 - Resource Name: `organizations/<redacted>/sinks/XConOrgLogs`
