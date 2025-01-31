@@ -14,6 +14,5 @@ SOF-ELK will parse a number of the growing set of reports that KAPE generates.  
   - Version supported: v0.4.5.2
   - Required filename: `*_EvtxECmd_Output.json`
 
-**Credits:**
-
-First and foremost, many thanks to Eric Zimmerman for creating KAPE and for all the hard work he puts in making and keeping the toolset awesome.
+---
+Thanks to Eric Zimmerman for creating the KAPE toolset.

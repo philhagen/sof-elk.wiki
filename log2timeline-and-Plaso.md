@@ -9,6 +9,6 @@ SOF-ELK will parse the CSV format of the Plaso tool's output.  The commands belo
 - Use `psort.py` to generate CSV
   - `psort.py --output-time-zone "UTC" -o l2tcsv -w <%PSORT_OUTPUT_FILE%>.csv <%L2T_OUTPUT_FILE%>.plaso "date > '<%START_DATE%> <%START_TIME%>' AND date < '<%END_DATE%> <%END_TIME%>'"`
 
-**Credits:**
 
-Mark Hallman and Mike Pilkington did a lot of the groundwork on a standalone ELK VM used in FOR508. Without their work and help integrating the configuration to SOF-ELK, this would have been a much more difficult task.
+---
+Thanks to Mark Hallman and Mike Pilkington, who did a lot of the groundwork on a standalone ELK VM used in FOR508. Without their work and help integrating the configuration to SOF-ELK, this would have been a much more difficult task.
