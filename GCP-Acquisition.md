@@ -83,7 +83,7 @@ Beyond the Google documentation, the [SANS FOR509](https://for509.com/course) co
 ## Step 4: Loading the exported data
 
 1. To load the VPC Flow Logs, place the file generated into the `/logstash/nfarch/` directory.
-2. To load all the non-VPC Flow Log records, place the file generated into the `/logstash/gcp/` directory.
+2. To load the non-VPC Flow Log records, place the file generated into the `/logstash/gcp/` directory.
 
 ----
 Content on this page originally created by Pierre Lidome, FOR509 co-author.
