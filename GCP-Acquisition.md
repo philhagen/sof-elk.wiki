@@ -14,10 +14,10 @@ In this step we want to create two logging buckets. One for VPC flow logs and on
 
 | Type | Name | Description |
 | -- | -- | -- |
-| Logging bucket | VPCFlowLogs | Dedicated Flow Logs |
-| Logging bucket | XConOrgLogs | All org logs except Flow Logs |
+| Logging bucket | `VPCFlowLogs` | Dedicated Flow Logs |
+| Logging bucket | `XConOrgLogs` | All org logs except Flow Logs |
 
-(Note: The bucket names are examples that will be used in this document.  You can name them anything you prefer.)
+(Note: The bucket names above are examples that will be used in this document.  You can name them anything you prefer.)
 
 To create these logging buckets, you will need to select a project. It might be advantageous to create a dedicated project for that purpose.
 
