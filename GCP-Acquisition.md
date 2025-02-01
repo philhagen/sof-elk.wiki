@@ -80,5 +80,10 @@ There are two other buckets that will contain logs. These buckets exist at many 
 
 Beyond the Google documentation, the [SANS FOR509](https://for509.com/course) course is recommended to gain an in-depth understanding of cloud logging (including Azure, AWS, and Google).
 
+## Step 4: Loading the exported data
+
+1. To load the VPC Flow Logs, place the file generated into the `/logstash/nfarch/` directory.
+2. To load all the non-VPC Flow Log records, place the file generated into the `/logstash/gcp/` directory.
+
 ----
 Content on this page originally created by Pierre Lidome, FOR509 co-author.
