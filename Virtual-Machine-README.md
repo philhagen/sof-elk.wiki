@@ -22,6 +22,8 @@ The latest version of the VM itself is available using the links below:
 * x86 version for Intel-based processors: [https://for572.com/sof-elk-x86-vm](https://for572.com/sof-elk-x86-vm)
 * ARM version for Apple M-series and other ARM processors: [https://for572.com/sof-elk-arm-vm](https://for572.com/sof-elk-arm-vm)
 
+**NOTE**: This virtual machine version was shipped with an error in the SSH service configuration, so you cannot use ssh to access it upon first boot.  To fix this, log in as `elk_user` at the console and run `sudo sof-elk_update.sh`.  This will be addressed in a future release.  Reported in [Issue #345](https://github.com/philhagen/sof-elk/issues/345) and fixed in [Commit c5a103b](https://github.com/philhagen/sof-elk/commit/c5a103beddddd7850431ae821446d8fde7c6858b).
+
 ## Latest Distribution Vitals
 
 * Basic details on the distribution
@@ -75,6 +77,7 @@ The latest version of the VM itself is available using the links below:
             - `ssl.log`
             - `weird.log`
             - `x509.log`
+    * **NOTE**: Be aware that loading a large number of files at once (thousands or more) may result in overloading the system with too many open file handles.  This kind of data set is occasionally seen with some cloud provider logs.  In this case, you may need to concatenate the source files into one before placing the combined file into the appropriate directory noted above.
 
 * Commands to be familiar with:
     * `/usr/local/sbin/sof-elk_clear.py`: DESTROY contents of the Elasticsearch database.  Most frequently used with an index name base (e.g. `sof-elk_clear.py -i logstash` to delete all data from the Elasticsearch `logstash-*` indexes.)  Other options detailed with the `-h` flag.
