@@ -65,13 +65,13 @@ The command is `gcloud logging read`. This command has many options, but we will
 Extract logs from the VPC flow logging bucket:
 
 ```bash
-gcloud logging read --bucket=VPCFlowLogs --format="json" --freshness=30d --location=global --view=_AllLogs > vpc_flow_logs.json
+PYTHONIOENCODING=UTF-8 gcloud logging read --bucket=VPCFlowLogs --format="json" --freshness=30d --location=global --view=_AllLogs > vpc_flow_logs.json
 ```
 
 Extract logs from the main GCP logging bucket:
 
 ```bash
-gcloud logging read --bucket= XConOrgLogBucket --format="json" --freshness=30d --location=global --view=_AllLogs > gcp_all_logs.json
+PYTHONIOENCODING=UTF-8 gcloud logging read --bucket= XConOrgLogBucket --format="json" --freshness=30d --location=global --view=_AllLogs > gcp_all_logs.json
 ```
 
 Adjust the `freshness` parameter to retrieve more or fewer logs. You can also write more complex time filters if you wish. Please refer to the Google documentation linked above for details and examples.
