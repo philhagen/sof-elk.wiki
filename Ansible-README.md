@@ -81,7 +81,7 @@ These are the steps used to create a SOF-ELK instance from scratch.  These steps
     - Run `ansible-playbook -K -i /tmp/sof-elk/ansible/local_build.yml -e "course_build=aaa123 course_version=Z99" /tmp/sof-elk/ansible/sof-elk_single_vm.yml` (altering course_build and course_version values as needed)
 2. After step 4 above, perform any course-specific steps needed to stage evidence files, pre-load data, etc.
 
-### Upgrading a public build to a course version
+## Upgrading a public build to a course version
 
 **NOTE: These steps are NOT required for a typical VM build.  These are only used for VMs used in SANS courses.**
 
