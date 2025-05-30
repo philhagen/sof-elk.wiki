@@ -109,9 +109,9 @@ The latest version of the VM itself is available using the links below:
     * Optionally, you can specify the IP address of the exporter that created the flow data: `nfdump2sof-elk.sh -e 10.3.58.1 -r /path/to/netflow/ -w /logstash/nfarch/inputfile_3.txt`
 * To ingest existing AWS VPC Flow data files in JSON format, use the included `aws-vpcflow2sof-elk.sh` script.
     * Read recursively from directory: `aws-vpcflow2sof-elk.sh -r /path/to/aws-vpcflow/ -w /logstash/nfarch/aws-vpcflow_1.txt`
-* To ingest existing GCP VPC Flow data files in JSON format, use the included `azure-vpcflow2sof-elk.py` script.
-    * Read from single file: `azure-vpcflow2sof-elk.py -r /path/to/gcp-vpcflow/file1.json -w /logstash/nfarch/gcp-vpcflow_1.txt`
-    * Read recursively from directory: `azure-vpcflow2sof-elk.py -r /path/to/gcp-vpcflow/ -w /logstash/nfarch/gcp-vpcflow_1.txt`
+* To ingest existing GCP VPC Flow data files in JSON format, use the included `azure-flow2sof-elk.py` script.  This transparently handles both the latest Virtual Network flow and legacy VPC flow formats.
+    * Read from single file: `azure-flow2sof-elk.py -r /path/to/azure-flow/file1.json -w /logstash/nfarch/azure-flow_1.txt`
+    * Read recursively from directory: `azure-flow2sof-elk.py -r /path/to/azure-flow/ -w /logstash/nfarch/azure-flow_2.txt`
 
 ## Sample Data Included
 

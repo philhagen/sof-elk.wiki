@@ -70,7 +70,7 @@ This page includes major changes implemented with each new virtual machine relea
     * Updated all Elastic Stack components to 7.15.0
     * Dashboards adjusted for ES 7.15.0
     * All CentOS 7 updates applied as of 2021-10-06
-    * LOTS of cloud platform logs are parsed.  Various AWS, GCP, and Azure logs are all handled.  Several of these require helper scripts (`aws-cloudtrail2sof-elk.py`, `aws-vpcflow2sof-elk.sh`, and `azure-vpcflow2sof-elk.py`).  More documentation on these is pending.
+    * LOTS of cloud platform logs are parsed.  Various AWS, GCP, and Azure logs are all handled.  Several of these require helper scripts (`aws-cloudtrail2sof-elk.py`, `aws-vpcflow2sof-elk.sh`, and `azure-flow2sof-elk.py` (formerly named `azure-vpcflow2sof-elk.py`)).  More documentation on these is pending.
     * Added cloud CLI libraries for AWS, GCP, and Azure
     * All dashboards default to KQL instead of Lucene
     * Better handling of GeoIP database download, installation, and updates
