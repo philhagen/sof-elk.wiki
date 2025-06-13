@@ -3,7 +3,7 @@ SOF-ELK ingests a variety of file formats, which are detailed below.  In general
 * SOF-ELK ingests files from the following filesystem locations:
     * `/logstash/aws/`: JSON-formatted Amazon Web Services CloudTrail log files.  Use the included `aws-cloudtrail2sof-elk.py` loader script.
     * `/logstash/azure/`: JSON-formatted Microsoft Azure logs.  At this time, the following log types are supported: Event Logs, Sign In Logs, Audit Logs, Admin Activity Logs, and Storage Logs.
-    * `/logstash/gcp/`: JSON-formatted Google Compute Platform logs. See the [Cloud Evidence Acquisition --> Google Compute Platform (GCP)](GCP-Acquisition) page for more specific details.
+    * `/logstash/gcp/`: JSON-formatted Google Compute Platform logs. See the [Cloud Evidence Acquisition -> Google Compute Platform (GCP)](GCP-Acquisition) page for more specific details.
     * `/logstash/gws/`: JSON-formatted Google Workspace logs extracted using the Google Workspace API.
     * `/logstash/hayabusa/`: Output from Yamato Security's [Hayabusa](https://github.com/Yamato-Security/hayabusa) Windows event log fast forensics timeline generator and threat hunting tool.  JSON or JSONL formatted output is supported, as well as CSV output created with the `standard` profile.  Files must be named `*.json`, `*.jsonl`, or `*.csv`, respectively.
     * `/logstash/httpd/`: Apache logs in common, combined, or vhost-combined formats
