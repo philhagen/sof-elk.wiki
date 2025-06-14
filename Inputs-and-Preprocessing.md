@@ -20,8 +20,11 @@ SOF-ELK ingests a variety of file formats, which are detailed below.  In general
         * `dns.log`: Treated like other DNS logs and stored in the `logstash-*` indices.
         * `http.log`: Treated like other HTTP logs and stored in the `httpdlog-*` indices.
         * The following logs are stored in the `zeek-*` indices:
+            - `dhcp.log`
+            - `dpd.log`
             - `files.log`
             - `ftp.log`
+            - `irc.log`
             - `notice.log`
             - `ssl.log`
             - `weird.log`
