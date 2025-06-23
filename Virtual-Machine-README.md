@@ -52,7 +52,7 @@ The latest version of the VM itself is available using the links below:
     * username: `elk_user`
         * password: `forensics`
         * has sudo access to run ALL commands
-* SOF-ELK ingests files placed in the subdirectories of the `/logstash/` directory on the filesystem.  Each subdirectory corresponds to a different type of input.  The specific inputs, along with any applicable creation or preprocessing steps are detailed on the [Inputs and Preprocessing](Inputs-Preprocessing) page.
+* SOF-ELK ingests files placed in the subdirectories of the `/logstash/` directory on the filesystem.  Each subdirectory corresponds to a different type of input.  The specific inputs, along with any applicable creation or preprocessing steps are detailed on the [Inputs and Preprocessing](Inputs-and-Preprocessing) page.
     * **NOTE**: Be aware that loading a large number of files at once (thousands or more) may result in overloading the system with too many open file handles.  This kind of data set is occasionally seen with some cloud provider logs.  In this case, you may need to concatenate the source files into one before placing the combined file into the appropriate directory noted above.
 * Commands to be familiar with:
     * `/usr/local/sbin/sof-elk_clear.py`: DESTROY contents of the Elasticsearch database.  Most frequently used with an index name base (e.g. `sof-elk_clear.py -i logstash` to delete all data from the Elasticsearch `logstash-*` indexes.)  Other options detailed with the `-h` flag.
