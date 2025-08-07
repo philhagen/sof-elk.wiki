@@ -7,6 +7,7 @@ This page includes major changes implemented with each new virtual machine relea
             * Files must be at least 1,024 bytes in size and will be ignored if they are smaller than this
             * Files with the same initial 1,024 bytes will be ignored as duplicates
             * Therefore, reloading files that have already been ingested requires a new process detailed on the [Inputs and Preprocessing page](Inputs-and-Preprocessing#filesystem-ingest-caveats)
+        * This version of the Elastic components now work on Apple M4 processors, so the ARM version is universally compatible with all of Apple's processor line
     * All external ruby scripts now have embedded tests to cover expected use cases
         * This also uncovered some logic, data structure, and related errors, which have been fixed
     * Refactored and streamlined a handful of parsers and corresponding dashboards/visualizations
