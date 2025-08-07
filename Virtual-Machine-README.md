@@ -12,7 +12,7 @@ The VM is provided as a community resource but is covered at varying depths in t
 
 The VM is also used in the following courseware and/or other instructional materials:
 
-* [Xintra Attacking and Defending Azure & M365](https://for572.com/95qb0)
+* [XINTRA Attacking and Defending Azure & M365](https://for572.com/95qb0)
 
 All parsers and dashboards for this VM are now maintained [in the project's Github repository](https://for572.com/sof-elk-git).
 
@@ -27,24 +27,24 @@ The latest version of the VM itself is available using the links below:
 ## Latest Distribution Vitals
 
 * Basic details on the distribution
-    * VM is a Ubuntu 24.04 base with all OS updates as of 2024-12-17
-    * Includes Elastic stack components v8.17.0
-    * Configuration files are from the "public/v20241217" branch of this Github repository
+    * VM is a Ubuntu 24.04.2 base with all OS updates as of 2025-06-08
+    * Includes Elastic stack components v9.1.0
+    * Configuration files are from the "public/v20250806" branch of this Github repository
 * Metadata
     * x86 processor version
-        * Filename: `Public SOF-ELK x86 v20241217.7z`
-        * File size: `2,611,258,269` bytes
-        * MD5: `802a023e5bfa43f38e987ce73f8dab3b`
-        * SHA256: `1ebe82dd835a85f3bfe24a4eb8c25a4c6d1d3a5c700e9e99365e4ec6ce530b4e`
+        * Filename: `Public SOF-ELK x86 v20250806.7z`
+        * File size: `2,703,034,714` bytes
+        * MD5: `733cf63346c31779c586a6d97b34ba91`
+        * SHA256: `9f58e6d34ef0109489010ff0334a47ca9b56fdab8c1d1f63a0507b8ebc1aaf30`
     * ARM processor version
-        * Filename: `Public SOF-ELK ARM v20241217.7z`
-        * File size: `2,469,859,147` bytes
-        * MD5: `8dd0dec02104977e8f27f1f540a82dc1`
-        * SHA256: `8f4c274ddd4ca0e6fbd1f07cf190a6c06b1b00521bbbaa3b373c215c5f4a0e6f`
+        * Filename: `Public SOF-ELK ARM v20250806.7z`
+        * File size: `2,579,275,720` bytes
+        * MD5: `bb4ad5143398bad210166c3ec1eda17b`
+        * SHA256: `6eb69bfa763f0683df549b09ce155078f398de664c13a260af5ee1b38f7ab103`
 
 ## General Information
 
-* The VM was created with VMware Fusion v13.6.1 and ships with virtual hardware v21.
+* The VM was created with VMware Fusion v13.6.3 and ships with virtual hardware v21.
     * If you're using an older version of VMware Workstation/Fusion/Player, you will likely need to convert the VM back to a previous version of the hardware.
     * Some VMware software provides this function via the GUI, or you may find the [free "VMware vCenter Converter" tool](https://www.vmware.com/products/cloud-infrastructure/converter) helpful.
 * The VM is deployed with the "NAT" network mode enabled
@@ -93,15 +93,18 @@ The latest version of the VM itself is available using the links below:
 * Syslog data in `~elk_user/sample_evidence/lab-2.3_source_evidence.zip`
     * Unzip this file first, such as `cd ~elk_user/sample_evidence/ ; unzip lab-2.3_source_evidence.zip`
     * Then unzip each of the resulting files **into the `/logstash/*/` subdirectory indicated below**, such as: `unzip -d /logstash/syslog/ ~elk_user/sample_evidence/lab-2.3_source_evidence/<file>`
-        * `proxy_squid_logs.zip`: `/logstash/httpd/`
-        * `proxy_system_logs.zip`: `/logstash/syslog/`
-        * `commonuse_windows_logs.zip`: `/logstash/syslog/`
-        * `muse_logs.zip`: `/logstash/syslog/`
-        * `fw-router_logs.zip`: `/logstash/syslog/`
+        | Source file | Ingest Directory | Kibana Dashboard | Elasticsearch Index (Kibana Discover) | 
+        | -- | -- | -- | -- |
+        | `proxy_squid_logs.zip` | `/logstash/httpd/` | HTTPD Log | `httpdlog` |
+        | `proxy_system_logs.zip` | `/logstash/syslog/` | Syslog | `logstash` |
+        | `commonuse_windows_logs.zip` | `/logstash/syslog/` | Eventlog | `evtxlogs` |
+        | `muse_logs.zip` | `/logstash/syslog/` | Syslog | `logstash` |
+        | `fw-router_logs.zip` | `/logstash/syslog/` | Syslog | `logstash` |
     * Use the time frame `2013-06-08 15:00:00` to `2013-06-08 23:30:00` to examine this data.
 * NetFlow data in `~elk_user/sample_evidence/lab-3.1_source_evidence.zip`
     * Unzip this file first, such as `cd ~elk_user/sample_evidence/ ; unzip lab-3.1_source_evidence.zip`
     * Then use the `nfdump2sof-elk.sh` script and write output **to the `/logstash/nfarch/` directory**, such as: `cd /home/elk_user/sample_evidence/lab-3.1_source_evidence/ ; nfdump2sof-elk.sh -e 10.3.58.1 -r netflow/ -w /logstash/nfarch/lab-3.1_netflow.txt`
+        * Explore the data in Kibana with the NetFlow Dashboard and/or the `netflow` index in the Discover application
     * Use the time frame `2012-04-02` to `2012-04-07` to examine this data.
 
 ## Credits and Special Thanks
