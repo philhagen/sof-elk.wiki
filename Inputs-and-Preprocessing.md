@@ -1,7 +1,5 @@
 SOF-ELK ingests a variety of file formats, which are detailed below.  In general, simply placing the files into the appropriate directory is all that's needed.  However, if any specific instructions are required for exporting or generating the files, or any preprocessing is needed, the details are provided below.
 
-## Supported formats and ingest locations
-
 ## Filesystem Ingest Locations
 
 SOF-ELK ingests files from the following filesystem locations:
