@@ -52,7 +52,7 @@ The latest version of the VM itself is available using the links below:
     * username: `elk_user`
         * password: `forensics`
         * has sudo access to run ALL commands
-* SOF-ELK ingests files placed in the subdirectories of the `/logstash/` directory on the filesystem.  Each subdirectory corresponds to a different type of input.  The specific inputs, along with any applicable creation or preprocessing steps are detailed on the [Inputs and Preprocessing](Inputs-Preprocessing) page.
+* SOF-ELK ingests files placed in the subdirectories of the `/logstash/` directory on the filesystem.  Each subdirectory corresponds to a different type of input.  The specific inputs, along with any applicable creation or preprocessing steps are detailed on the [Inputs and Preprocessing](Inputs-and-Preprocessing) page.
     * **NOTE**: Be aware that loading a large number of files at once (thousands or more) may result in overloading the system with too many open file handles.  This kind of data set is occasionally seen with some cloud provider logs.  In this case, you may need to concatenate the source files into one before placing the combined file into the appropriate directory noted above.
 * Commands to be familiar with:
     * `/usr/local/sbin/sof-elk_clear.py`: DESTROY contents of the Elasticsearch database.  Most frequently used with an index name base (e.g. `sof-elk_clear.py -i logstash` to delete all data from the Elasticsearch `logstash-*` indexes.)  Other options detailed with the `-h` flag.
@@ -75,18 +75,6 @@ The latest version of the VM itself is available using the links below:
     * Be sure to set the necessary time frame for your data
     * There are several stock dashboards included at the link near the top of the Introduction dashboard
 * Wait for Logstash to parse the input files, load the appropriate dashboard URL, and start interacting with your data
-
-## Ingesting Archived NetFlow
-
-* To ingest existing `nfcapd`-created NetFlow evidence, it must be parsed into a specific format.  The included `nfdump2sof-elk.sh` script will take care of this.
-    * Read from single file: `nfdump2sof-elk.sh -r /path/to/netflow/nfcapd.201703190000 -w /logstash/nfarch/inputfile_1.txt`
-    * Read recursively from directory: `nfdump2sof-elk.sh -r /path/to/netflow/ -w /logstash/nfarch/inputfile_2.txt`
-    * Optionally, you can specify the IP address of the exporter that created the flow data: `nfdump2sof-elk.sh -e 10.3.58.1 -r /path/to/netflow/ -w /logstash/nfarch/inputfile_3.txt`
-* To ingest existing AWS VPC Flow data files in JSON format, use the included `aws-vpcflow2sof-elk.sh` script.
-    * Read recursively from directory: `aws-vpcflow2sof-elk.sh -r /path/to/aws-vpcflow/ -w /logstash/nfarch/aws-vpcflow_1.txt`
-* To ingest existing GCP VPC Flow data files in JSON format, use the included `azure-flow2sof-elk.py` script.  This transparently handles both the latest Virtual Network flow and legacy VPC flow formats.
-    * Read from single file: `azure-flow2sof-elk.py -r /path/to/azure-flow/file1.json -w /logstash/nfarch/azure-flow_1.txt`
-    * Read recursively from directory: `azure-flow2sof-elk.py -r /path/to/azure-flow/ -w /logstash/nfarch/azure-flow_2.txt`
 
 ## Sample Data Included
 

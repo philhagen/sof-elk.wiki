@@ -1,5 +1,7 @@
 SOF-ELK ingests a variety of file formats, which are detailed below.  In general, simply placing the files into the appropriate directory is all that's needed.  However, if any specific instructions are required for exporting or generating the files, or any preprocessing is needed, the details are provided below.
 
+## Supported formats and ingest locations
+
 ## Filesystem Ingest Locations
 
 SOF-ELK ingests files from the following filesystem locations:
@@ -42,3 +44,15 @@ In Filebeat version 9, the default tracking method for "new" files changed to us
         cd /logstash/nfarch/
         shuf file1.txt -o file2.txt
         ```
+
+## Ingesting Archived NetFlow
+
+* To ingest existing `nfcapd`-created NetFlow evidence, it must be parsed into a specific format.  The included `nfdump2sof-elk.sh` script will take care of this.
+    * Read from single file: `nfdump2sof-elk.sh -r /path/to/netflow/nfcapd.201703190000 -w /logstash/nfarch/inputfile_1.txt`
+    * Read recursively from directory: `nfdump2sof-elk.sh -r /path/to/netflow/ -w /logstash/nfarch/inputfile_2.txt`
+    * Optionally, you can specify the IP address of the exporter that created the flow data: `nfdump2sof-elk.sh -e 10.3.58.1 -r /path/to/netflow/ -w /logstash/nfarch/inputfile_3.txt`
+* To ingest existing AWS VPC Flow data files in JSON format, use the included `aws-vpcflow2sof-elk.sh` script.
+    * Read recursively from directory: `aws-vpcflow2sof-elk.sh -r /path/to/aws-vpcflow/ -w /logstash/nfarch/aws-vpcflow_1.txt`
+* To ingest existing GCP VPC Flow data files in JSON format, use the included `azure-flow2sof-elk.py` script.  This transparently handles both the latest Virtual Network flow and legacy VPC flow formats.
+    * Read from single file: `azure-flow2sof-elk.py -r /path/to/azure-flow/file1.json -w /logstash/nfarch/azure-flow_1.txt`
+    * Read recursively from directory: `azure-flow2sof-elk.py -r /path/to/azure-flow/ -w /logstash/nfarch/azure-flow_2.txt`
