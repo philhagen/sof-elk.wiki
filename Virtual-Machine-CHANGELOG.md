@@ -25,7 +25,7 @@ This page includes major changes implemented with each new virtual machine relea
         * Notable missing pieces compared to the previous release before:
             * Cerebro, domain_stats, and Elastalert have been removed, at least for now.  Hopefully, these will be re-added in the future when it's more feasible to incorporate them to Ubuntu 24.04
     * There are now TWO VMs - one for x86 processors and (drumroll) one for ARM processors!!!
-        * THe Ansible build process will work for either architecture
+        * The Ansible build process will work for either architecture
     * Updated all Elastic Stack components to 8.17.0
     * All operating system updates as of 2024-12-17 have been applied
     * Several dashboards have been updated to reflect the ECS naming from the previous release
