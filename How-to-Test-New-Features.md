@@ -8,12 +8,10 @@ When new material is ready to be tested, an indication to this effect will be ma
 
 1. Boot the latest public virtual machine.
 2. It is **STRONGLY** suggested to take a VMware snapshot at this point or before booting the VM.
-3. Run the following commands, replacing `<%BRANCH_INDICATED_IN_ISSUE%>` as appropriate:
+3. Run the following command, replacing `<%BRANCH_INDICATED_IN_ISSUE%>` as appropriate:
 
     ```bash
-    cd /usr/local/sof-elk/
-    sudo git checkout <%BRANCH_INDICATED_IN_ISSUE%>
-    sudo sof-elk_update.sh
+    sudo sof-elk_branch.sh <%BRANCH_INDICATED_IN_ISSUE%>
     ```
 
 This will pull the latest updates from the specified branch, then activate them per standard platform functionality.
