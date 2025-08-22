@@ -27,7 +27,7 @@ The latest version of the VM itself is available using the links below:
 ## Latest Distribution Vitals
 
 * Basic details on the distribution
-    * VM is a Ubuntu 24.04.2 base with all OS updates as of 2025-06-08
+    * VM is a Ubuntu 24.04.2 base with all OS updates as of 2025-08-06
     * Includes Elastic stack components v9.1.0
     * Configuration files are from the "public/v20250806" branch of this Github repository
 * Metadata
