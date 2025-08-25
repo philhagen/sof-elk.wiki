@@ -81,6 +81,7 @@ The latest version of the VM itself is available using the links below:
 * Syslog data in `~elk_user/sample_evidence/lab-2.3_source_evidence.zip`
     * Unzip this file first, such as `cd ~elk_user/sample_evidence/ ; unzip lab-2.3_source_evidence.zip`
     * Then unzip each of the resulting files **into the `/logstash/*/` subdirectory indicated below**, such as: `unzip -d /logstash/syslog/ ~elk_user/sample_evidence/lab-2.3_source_evidence/<file>`
+    * Use the following table to identify the respective ingest directory and Kibana Dashboard/index:
         | Source file | Ingest Directory | Kibana Dashboard | Elasticsearch Index (Kibana Discover) | 
         | -- | -- | -- | -- |
         | `proxy_squid_logs.zip` | `/logstash/httpd/` | HTTPD Log | `httpdlog` |
@@ -91,7 +92,15 @@ The latest version of the VM itself is available using the links below:
     * Use the time frame `2013-06-08 15:00:00` to `2013-06-08 23:30:00` to examine this data.
 * NetFlow data in `~elk_user/sample_evidence/lab-3.1_source_evidence.zip`
     * Unzip this file first, such as `cd ~elk_user/sample_evidence/ ; unzip lab-3.1_source_evidence.zip`
-    * Then use the `nfdump2sof-elk.sh` script and write output **to the `/logstash/nfarch/` directory**, such as: `cd /home/elk_user/sample_evidence/lab-3.1_source_evidence/ ; nfdump2sof-elk.sh -e 10.3.58.1 -r netflow/ -w /logstash/nfarch/lab-3.1_netflow.txt`
+    * Then use the `nfdump2sof-elk.sh` script and write output **to the `/logstash/nfarch/` directory**, such as:
+        ```
+        cd /home/elk_user/sample_evidence/lab-3.1_source_evidence/
+        nfdump2sof-elk.sh -e 10.3.58.1 -r netflow/ -w /logstash/nfarch/lab-3.1_netflow.txt
+        ```
+    * Explore the data using the Kibana Application:
+        | Source file | Ingest Directory | Kibana Dashboard | Elasticsearch Index (Kibana Discover) | 
+        | -- | -- | -- | -- |
+        | `lab-3.1_netflow.txt` | `/logstash/nfarch/` | NetFlow | `netflow` |
         * Explore the data in Kibana with the NetFlow Dashboard and/or the `netflow` index in the Discover application
     * Use the time frame `2012-04-02` to `2012-04-07` to examine this data.
 
