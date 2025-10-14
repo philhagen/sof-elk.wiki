@@ -14,7 +14,7 @@ The VM is also used in the following courseware and/or other instructional mater
 
 * [XINTRA Attacking and Defending Azure & M365](https://for572.com/95qb0)
 
-All parsers and dashboards for this VM are now maintained [in the project's Github repository](https://for572.com/sof-elk-git).
+All parsers and dashboards for this VM are maintained [in the project's Github repository](https://for572.com/sof-elk-git).
 
 ## Download
 
@@ -27,20 +27,20 @@ The latest version of the VM itself is available using the links below:
 ## Latest Distribution Vitals
 
 * Basic details on the distribution
-    * VM is a Ubuntu 24.04.2 base with all OS updates as of 2025-08-06
-    * Includes Elastic stack components v9.1.0
-    * Configuration files are from the "public/v20250806" branch of this Github repository
+    * VM is a Ubuntu 24.04.3 base with all OS updates as of 2025-10-10
+    * Includes v9.1.5 of all Elastic stack components
+    * Configuration files are from the "public/v20251010" branch of this Github repository
 * Metadata
     * x86 processor version
-        * Filename: `Public SOF-ELK x86 v20250806.7z`
-        * File size: `2,703,034,714` bytes
-        * MD5: `733cf63346c31779c586a6d97b34ba91`
-        * SHA256: `9f58e6d34ef0109489010ff0334a47ca9b56fdab8c1d1f63a0507b8ebc1aaf30`
+        * Filename: `Public SOF-ELK x86 v20251010.7z`
+        * File size: `2,694,708,898` bytes
+        * MD5: `9e794d824fe48439a37b63eb34a8fa92`
+        * SHA256: `d176d4f1218271fb598c52b56cc5d3932ad11ea75f5b8f69da95e1a1d1a8b3d5`
     * ARM processor version
-        * Filename: `Public SOF-ELK ARM v20250806.7z`
-        * File size: `2,579,275,720` bytes
-        * MD5: `bb4ad5143398bad210166c3ec1eda17b`
-        * SHA256: `6eb69bfa763f0683df549b09ce155078f398de664c13a260af5ee1b38f7ab103`
+        * Filename: `Public SOF-ELK ARM v20251010.7z`
+        * File size: `2,500,605,767` bytes
+        * MD5: `0d6c3308414ccfb007fdd2ded81e8bc2`
+        * SHA256: `723cf93fbdae47eca1834ef8a541967b1c6367137fd748c15b1020a871ab6291`
 
 ## General Information
 
@@ -50,8 +50,8 @@ The latest version of the VM itself is available using the links below:
 * The VM is deployed with the "NAT" network mode enabled
 * Credentials:
     * username: `elk_user`
-        * password: `forensics`
-        * has sudo access to run ALL commands
+    * password: `forensics`
+        * This user has `sudo` access to run ALL commands
 * SOF-ELK ingests files placed in the subdirectories of the `/logstash/` directory on the filesystem.  Each subdirectory corresponds to a different type of input.  The specific inputs, along with any applicable creation or preprocessing steps are detailed on the [Inputs and Preprocessing](Inputs-and-Preprocessing) page.
     * **NOTE**: Be aware that loading a large number of files at once (thousands or more) may result in overloading the system with too many open file handles.  This kind of data set is occasionally seen with some cloud provider logs.  In this case, you may need to concatenate the source files into one before placing the combined file into the appropriate directory noted above.
 * Commands to be familiar with:

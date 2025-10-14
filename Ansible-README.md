@@ -30,10 +30,10 @@ These are the steps used to create a SOF-ELK instance from scratch.  These steps
     - Advanced
         - Disable Side Channel Mitigations (x86 only)
         - UEFI Firmware
-2.  Ubuntu 24.04.2 install
+2.  Ubuntu 24.04.3 install
     - The Ansible build process works for x86 or ARM systems
-        - For x86, use `ubuntu-24.04.2-live-server-amd64.iso`
-        - For ARM, use `ubuntu-24.04.2-live-server-arm64.iso`
+        - For x86, use `ubuntu-24.04.3-live-server-amd64.iso`
+        - For ARM, use `ubuntu-24.04.3-live-server-arm64.iso`
     - Language: English (adjust to your preference, of course)
     - Update to the new installer if presented with this option
     - Keyboard layout and variant: English (again, adjust to your preference)
@@ -69,8 +69,8 @@ These are the steps used to create a SOF-ELK instance from scratch.  These steps
     - Reboot the VM (You may need to re-connect the CD/DVD to allow the `eject` command to complete)
 3. Log in as the `elk_user` user
     - `sudo apt -y install ansible git` (provide the password set above when prompted)
-    - Determine what version of SOF-ELK you wish to install.  At this time, the latest public version (which is almost certainly what you want) is `public/v20250806`.  This value will be used in the remaining instructions.  If a different version is required, adjust commands accordingly.
-    - `sudo git clone https://github.com/philhagen/sof-elk --branch public/v20250806 --single-branch /usr/local/sof-elk`
+    - Determine what version of SOF-ELK you wish to install.  At this time, the latest public version (which is almost certainly what you want) is `public/v20251010`.  This value will be used in the remaining instructions.  If a different version is required, adjust commands accordingly.
+    - `sudo git clone https://github.com/philhagen/sof-elk --branch public/v20251010 --single-branch /usr/local/sof-elk`
     - An Ansible inventory file is provided if you wish to build a single instance with all of the various components co-installed to one VM/system.  If you have a more elaborate environment that in any way differs from the single-host model, you'll need to create an appropriate inventory file, which is beyond the scope of this documentation.
     - `cd /usr/local/sof-elk/ansible/`
     - `ansible-playbook -K -i local_build.yml sof-elk_single_vm.yml`
@@ -91,7 +91,7 @@ These are the steps used to create a SOF-ELK instance from scratch.  These steps
 ### Build a new course-specific VM from scratch
 
 1. Change the sequence for step 3 above to the following:
-    - Change to a `class/aaa123/v*` branch
+    - Use a branch such as `class/aaa123/v*`
     - Run `ansible-playbook -K -i local_build.yml -e "course_build=aaa123 course_version=Z99" sof-elk_single_vm.yml` (altering course_build and course_version values as needed)
 2. After step 4 above, perform any course-specific steps needed to stage evidence files, pre-load data, etc.
 
@@ -122,17 +122,17 @@ These are the steps used to create a SOF-ELK instance from scratch.  These steps
 6. Test:
     - Data load (`syslog`, `httpdlog`, `netflow`, `passivedns`)
     - `sof-elk_clear.py -i list`
-7. Remove release candidate snapshot
+7. Delete the release candidate snapshot
 8. Manually fix the `.vmx` file:
     - Delete `uuid.bios`
     - Delete `uuid.location`
     - Add `uuid.action = "create"`
-    - For the following settings, the name may differ depending on CD/DVD device - for example, it could be `ide0:1.*` or `sata0:1.*`.  These settings must also be applied to each CD/DVD device, if there are more than one.
-        - `ide0:1.present = "TRUE"`
-        - `ide0:1.deviceType = "cdrom-image"`
-        - `ide0:1.fileName = "auto detect"`
-        - `ide0:1.autodetect = "TRUE"`
-        - `ide0:1.startConnected = "FALSE"`
+    - For the following settings, the name may differ depending on CD/DVD device - for example, it could be `sata:1.*` or `ide0:1.*`.  These settings must also be applied to each CD/DVD device, if there are more than one.
+        - `sata0:1.present = "TRUE"`
+        - `sata0:1.deviceType = "cdrom-image"`
+        - `sata0:1.fileName = "auto detect"`
+        - `sata0:1.autodetect = "TRUE"`
+        - `sata0:1.startConnected = "FALSE"`
 9. Create 7z archive for distribution (max compression)
     - Ensure the VMware Workstation/Fusion interface does not have the VM selected as 
     - Only include `.vmx` and `*.vmdk` files

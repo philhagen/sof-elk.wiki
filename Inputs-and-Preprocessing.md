@@ -30,6 +30,44 @@ SOF-ELK ingests files from the following filesystem locations:
         * `weird.log`
         * `x509.log`
 
+### Destination Indices and Relevant Dashboards
+
+Files ingested from the above locations will be available in the corresponding index, as detailed below.  These can be explored by accessing the desired index in Kibana's Discover application.  Some of these log types also have dashboards and visualizations that, where available, are indicated below.  These can be accessed using Kibana's Dashboard application.
+
+| Ingest Directory within `/logstash/` | `type` field value for remote filebeat shipper | Elasticsearch Index | Kibana Dashboard |
+| -- | -- | -- | -- |
+| `appleul/` | `appleul` | `appleul` | |
+| `aws/` | `aws` | `aws` | |
+| `azure/` | `azure` | `azure` | |
+| `gcp/` | `gcp` | `gcp` | | 
+| `gws/` | `gws` | `gws` | |
+| `hayabusa/` | `hayabusa` | `evtxlogs` | Eventlog Dashboard |
+| `httpd/` | `httpdlog` | `httpdlog` | HTTPD Log Dashboard |
+| `kape/**/*_MFTECmd*_Output.json` | `kape_filesystem` | `filesystem` | |
+| `kape/**/*_LECmd_Output.json` | `kape_lnkfiles` | `lnkfiles` | LNK File Dashboard |
+| `kape/**/*_EvtxECmd_Output.json` | `kape_evtxlogs` | `evtxlogs` | Eventlog Dashboard |
+| `kubernetes/` | `kubernetes` | `kubernetes` | |
+| `microsoft365/` | `microsoft365` | `microsoft365` | |
+| TODO: next line needs to be thought out. how to represent native netflow? does it matter? |
+| `nfarch/` | `archive-netflow` | `netflow` | NetFlow Dashboard |
+| `passivedns/` | `archive-passivedns` | `logstash` | Syslog Dashboard |
+| `plaso/` | `plaso` | `extxlogs` | Eventlog Dashboard |
+| `syslog/` | `syslog` | `logstash` | Syslog Dashboard |
+| `zeek/**/http*.` | `zeek_http` | `httpdlog` | HTTPD Log Dashboard |
+| `zeek/**/conn*` | `zeek_conn` | `netflow` | NetFlow Dashboard |
+| `zeek/**/files*` | `zeek_files` | `zeek` | |
+| `zeek/**/ssl*` | `zeek_ssl` | 
+| `zeek/**/x509*` | `zeek_x509` | 
+| `zeek/**/ftp*` | `zeek_ftp` | 
+| `zeek/**/notice*` | `zeek_notice` | 
+| `zeek/**/weird*` | `zeek_weird` | 
+
+Native flow exports can also be sent to a SOF-ELK instance via the network.  The appropriate firewall port must be opened first.
+
+| Input Method | Elasticsearch Index | Kibana Dashboard |
+| -- | -- | -- |
+| NetFlow v5, NetFlow v9, IPFIX via UDP/9995 | `netflow` | NetFlow Dashboard
+
 ## Filesystem Ingest Caveats
 
 In Filebeat version 9, the default tracking method for "new" files changed to use the `fingerprint` method.  For full details about this method, please see the [Filebeat documentation](https://www.elastic.co/docs/reference/beats/filebeat/filebeat-input-filestream).  However, the significant implications for SOF-ELK's ingest process are listed below:

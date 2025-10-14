@@ -1,5 +1,11 @@
-This page includes major changes implemented with each new virtual machine release.  Most changes do not require a new virtual machine release, as they can often be added in-place with the built-in updater process.  However, system-level changes such as upgrades to major components, fundamental changes in the platform's setup, etc, will only be available with a new virtual machine.  Each new virtual machine released is paired with a git branch named `public/v*`, where `*` is the date of release.  For example: `public/v20241217`.
+This page includes major changes implemented with each new virtual machine release.  Most changes do not require a new virtual machine release, as they can often be added in-place with the built-in updater process.  However, system-level changes such as upgrades to major components, fundamental changes in the platform's setup, etc, will only be available with a new virtual machine.  Each new virtual machine released is paired with a git branch named `public/v*`, where `*` is the date of release.  For example: `public/v20251010`.
 
+* Update: 2025-10-10: Minor updates
+    * Updated base Ubuntu to 24.04.3
+    * Updated all Elastic Stack components to 9.1.5
+    * Fixed some system-level integration bugs left over from the CentOS --> Ubuntu transition
+    * Streamlined a few Ansible build steps to make it a little faster and more aligned with standard Ubuntu configuration practices
+    * All operating system updates as of 2025-10-10 have been applied
 * Update: 2025-08-06: Major version component updates
     * Updated base Ubuntu to 24.04.2
     * Updated all Elastic Stack components to 9.1.0
@@ -11,7 +17,7 @@ This page includes major changes implemented with each new virtual machine relea
     * All external ruby scripts now have embedded tests to cover expected use cases
         * This also uncovered some logic, data structure, and related errors, which have been fixed
     * Refactored and streamlined a handful of parsers and corresponding dashboards/visualizations
-    * Added chrony NTP client which somehow was left out of the CentOS->Ubuntu transition
+    * Added chrony NTP client which somehow was left out of the CentOS --> Ubuntu transition
     * Updated Ansible build instructions:
         * Fewer steps
         * Accommodates user-specified initial user name and password
