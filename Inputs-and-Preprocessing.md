@@ -48,19 +48,18 @@ Files ingested from the above locations will be available in the corresponding i
 | `kape/**/*_EvtxECmd_Output.json` | `kape_evtxlogs` | `evtxlogs` | Eventlog Dashboard |
 | `kubernetes/` | `kubernetes` | `kubernetes` | |
 | `microsoft365/` | `microsoft365` | `microsoft365` | |
-| TODO: next line needs to be thought out. how to represent native netflow? does it matter? |
 | `nfarch/` | `archive-netflow` | `netflow` | NetFlow Dashboard |
 | `passivedns/` | `archive-passivedns` | `logstash` | Syslog Dashboard |
 | `plaso/` | `plaso` | `extxlogs` | Eventlog Dashboard |
 | `syslog/` | `syslog` | `logstash` | Syslog Dashboard |
-| `zeek/**/http*.` | `zeek_http` | `httpdlog` | HTTPD Log Dashboard |
-| `zeek/**/conn*` | `zeek_conn` | `netflow` | NetFlow Dashboard |
-| `zeek/**/files*` | `zeek_files` | `zeek` | |
 | `zeek/**/ssl*` | `zeek_ssl` | 
 | `zeek/**/x509*` | `zeek_x509` | 
 | `zeek/**/ftp*` | `zeek_ftp` | 
 | `zeek/**/notice*` | `zeek_notice` | 
 | `zeek/**/weird*` | `zeek_weird` | 
+| `zeek/**/http.*` | `zeek_http` | `httpdlog` | HTTPD Log Dashboard |
+| `zeek/**/conn.*` | `zeek_conn` | `netflow` | NetFlow Dashboard |
+| `zeek/**/files.*` | `zeek_files` | `zeek` | |
 
 Native flow exports can also be sent to a SOF-ELK instance via the network.  The appropriate firewall port must be opened first.
 
