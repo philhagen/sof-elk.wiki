@@ -65,7 +65,6 @@ Files ingested from the above locations will be available in the corresponding i
 | `zeek/**/omron_enip.*` | `zeek_enip` | 
 | `zeek/**/omron_cip.*` | `zeek_cip` | 
 | `zeek/**/profinet_io_cm.log.*` | `zeek_profinet_io_cm` | 
-| `dir/` | `type` | `index` | dashname |
 
 Native flow exports can also be sent to a SOF-ELK instance via the network.  The appropriate firewall port must be opened first.
 
