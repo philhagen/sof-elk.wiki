@@ -6,7 +6,7 @@ SOF-ELK ingests files from the following filesystem locations:
 
 * `/logstash/aws/`: JSON-formatted Amazon Web Services CloudTrail log files.  Use the included `aws-cloudtrail2sof-elk.py` loader script.
 * `/logstash/azure/`: JSON-formatted Microsoft Azure logs.  At this time, the following log types are supported: Event Logs, Sign In Logs, Audit Logs, Admin Activity Logs, and Storage Logs.
-* `/logstash/gcp/`: JSON-formatted Google Compute Platform logs. See the [Cloud Evidence Acquisition -> Google Compute Platform (GCP)](GCP-Acquisition) page for more specific details.
+* `/logstash/gcp/`: JSON-formatted Google Cloud Platform logs. See the [Cloud Evidence Acquisition -> Google Cloud Platform (GCP)](GCP-Acquisition) page for more specific details.
 * `/logstash/gws/`: JSON-formatted Google Workspace logs extracted using the Google Workspace API.
 * `/logstash/hayabusa/`: Output from Yamato Security's [Hayabusa](https://github.com/Yamato-Security/hayabusa) Windows event log fast forensics timeline generator and threat hunting tool.  JSON or JSONL formatted output is supported, as well as CSV output created with the `standard` profile.  Files must be named `*.json`, `*.jsonl`, or `*.csv`, respectively.
 * `/logstash/httpd/`: Apache logs in common, combined, or vhost-combined formats
@@ -52,14 +52,20 @@ Files ingested from the above locations will be available in the corresponding i
 | `passivedns/` | `archive-passivedns` | `logstash` | Syslog Dashboard |
 | `plaso/` | `plaso` | `extxlogs` | Eventlog Dashboard |
 | `syslog/` | `syslog` | `logstash` | Syslog Dashboard |
-| `zeek/**/ssl*` | `zeek_ssl` | 
-| `zeek/**/x509*` | `zeek_x509` | 
-| `zeek/**/ftp*` | `zeek_ftp` | 
-| `zeek/**/notice*` | `zeek_notice` | 
-| `zeek/**/weird*` | `zeek_weird` | 
 | `zeek/**/http.*` | `zeek_http` | `httpdlog` | HTTPD Log Dashboard |
 | `zeek/**/conn.*` | `zeek_conn` | `netflow` | NetFlow Dashboard |
 | `zeek/**/files.*` | `zeek_files` | `zeek` | |
+| `zeek/**/ssl.*` | `zeek_ssl` | 
+| `zeek/**/x509.*` | `zeek_x509` | 
+| `zeek/**/ftp.*` | `zeek_ftp` | 
+| `zeek/**/notice.*` | `zeek_notice` | 
+| `zeek/**/weird.*` | `zeek_weird` | 
+| `zeek/**/modbus_detailed.*` | `zeek_modbus_detailed` | `icsnpp` | |
+| `zeek/**/omron_fins_detail.*` | `zeek_omron_fins_detail` | 
+| `zeek/**/omron_enip.*` | `zeek_enip` | 
+| `zeek/**/omron_cip.*` | `zeek_cip` | 
+| `zeek/**/profinet_io_cm.log.*` | `zeek_profinet_io_cm` | 
+| `dir/` | `type` | `index` | dashname |
 
 Native flow exports can also be sent to a SOF-ELK instance via the network.  The appropriate firewall port must be opened first.
 

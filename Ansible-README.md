@@ -71,17 +71,17 @@ These are the steps used to create a SOF-ELK instance from scratch.  These steps
     - `sudo apt -y install ansible git` (provide the password set above when prompted)
     - Determine what version of SOF-ELK you wish to install.  At this time, the latest public version (which is almost certainly what you want) is `public/v20251010`.  This value will be used in the remaining instructions.  If a different version is required, adjust commands accordingly.
     - `sudo git clone https://github.com/philhagen/sof-elk --branch public/v20251010 --single-branch /usr/local/sof-elk`
+    - Determine if you want to install your own MaxMind GeoIP databases
+        - By default, the installation includes December 2022 databases, which have an appropriate license for distribution.
+        - If you wish to install the latest databases, a free MaxMind GeoIP account ID and license key are needed.
+            - [You can learn more about the GeoLite2 databases, as well as sign up for a free MaxMind account by clicking here](https://dev.maxmind.com/geoip/geoip2/geolite2/).
+        - You can also install the 2022 databases now, then run `sudo geoip_bootstrap.sh` after installation is complete to install your own MaxMind account ID and license key.
     - An Ansible inventory file is provided if you wish to build a single instance with all of the various components co-installed to one VM/system.  If you have a more elaborate environment that in any way differs from the single-host model, you'll need to create an appropriate inventory file, which is beyond the scope of this documentation.
     - `cd /usr/local/sof-elk/ansible/`
-    - `ansible-playbook -K -i local_build.yml sof-elk_single_vm.yml`
-        - Provide the `elk_user` user's password at the `BECOME password:` prompt
-        - Determine if you want to install your own MaxMind GeoIP databases
-            - By default, the installation includes December 2022 databases, which have an appropriate license for distribution.
-            - If you wish to use the 2022 versions, enter `N` at the prompt regarding GeoIP databases.
-            - If you wish to install the latest databases, a free MaxMind GeoIP account ID and license key are needed.
-                - [You can learn more about the GeoLite2 databases, as well as sign up for a free MaxMind account by clicking here](https://dev.maxmind.com/geoip/geoip2/geolite2/).
-                - To use these, enter `Y` at the prompt and then supply your own account ID and license key.  This will also enable a weekly cron job to keep the databases current.
-            - You can also install the 2022 databases now, then run `sudo geoip_bootstrap.sh` after installation is complete to install your own MaxMind account Id and license key.
+    - Run the playbook.
+        - If you are installing the default MaxMind databases, run `ansible-playbook -K -i local_build.yml sof-elk_single_vm.yml`
+        - If you wish to install the latest MaxMind databases using your own MaxMind account information as detailed above, run `ansible-playbook -K -i local_build.yml sof-elk_single_vm.yml -e "geoip_account=<%MAXMIND_ACCOUNT_ID%> geoip_key=<%MAXMIND_GEOIP_KEY%>"`
+        - In either case, the playbook will ask for the `elk_user` user's password at the `BECOME password:` prompt
     - Allow the playbook to run
 
 ## Steps for a Course-specific VM Build

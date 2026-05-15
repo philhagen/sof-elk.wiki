@@ -5,7 +5,7 @@
     - [CHANGELOG](Virtual-Machine-CHANGELOG)
 - [[Inputs and Preprocessing]]
 - [[Cloud Evidence Acquisition]]
-    - [Google Compute Platform (GCP)](GCP-Acquisition)
+    - [Google Cloud Platform (GCP)](GCP-Acquisition)
 - [[Ansible README]]
 - [[How to Test New Features]]
 - [[Community Coverage]]

@@ -2,4 +2,4 @@ This page links to instructions for acquiring evidence from the various support 
 
 These pages are not intended to imply any of the documented methods are "correct" or that any acquisition method not documented is "wrong."  However, they do document how to acquire logs that SOF-ELK parsers **support**.
 
-- [Google Compute Platform (GCP)](GCP-Acquisition)
+- [Google Cloud Platform (GCP)](GCP-Acquisition)
