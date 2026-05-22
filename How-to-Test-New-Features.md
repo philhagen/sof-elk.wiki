@@ -6,13 +6,13 @@ New material is typically added to the `develop` branch, but might also be added
 
 When new material is ready to be tested, an indication to this effect will be made in the corresponding GitHub issue.  This will include the branch to be used.
 
-1. Boot the latest public virtual machine.
-2. It is **STRONGLY** suggested to take a VMware snapshot at this point or before booting the VM.
+1. It is **STRONGLY** suggested to take a VMware snapshot at this point or immediately after booting the VM.
+2. Boot the latest public virtual machine.
 3. Run the following commands, replacing `<%BRANCH_INDICATED_IN_ISSUE%>` as appropriate:
 
     ```bash
     sudo SKIP_HOOK=1 sof-elk_update.sh
-    sudo sof-elk_branch.sh <%BRANCH_INDICATED_IN_ISSUE%>
+    sudo /usr/local/sof-elk/supporting-scripts/sof-elk_branch.sh <%BRANCH_INDICATED_IN_ISSUE%>
     ```
 
 This will pull the latest updates from the specified branch, then activate them per standard platform functionality.
