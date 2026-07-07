@@ -30,10 +30,10 @@ These are the steps used to create a SOF-ELK instance from scratch.  These steps
     - Advanced
         - Disable Side Channel Mitigations (x86 only)
         - UEFI Firmware
-2.  Ubuntu 24.04.3 install
+2.  Ubuntu 26.04 install
     - The Ansible build process works for x86 or ARM systems
-        - For x86, use `ubuntu-24.04.3-live-server-amd64.iso`
-        - For ARM, use `ubuntu-24.04.3-live-server-arm64.iso`
+        - For x86, use `ubuntu-26.04-live-server-amd64.iso`
+        - For ARM, use `ubuntu-24.04-live-server-arm64.iso`
     - Language: English (adjust to your preference, of course)
     - Update to the new installer if presented with this option
     - Keyboard layout and variant: English (again, adjust to your preference)

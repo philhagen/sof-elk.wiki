@@ -1,5 +1,11 @@
 This page includes major changes implemented with each new virtual machine release.  Most changes do not require a new virtual machine release, as they can often be added in-place with the built-in updater process.  However, system-level changes such as upgrades to major components, fundamental changes in the platform's setup, etc, will only be available with a new virtual machine.  Each new virtual machine released is paired with a git branch named `public/v*`, where `*` is the date of release.  For example: `public/v20251010`.
 
+* Update: 2026-07-06
+    * Updated base Ubuntu to 26.04
+    * Updated all Elastic Stack components to 9.4.3
+    * Numerous updates and cleanups to supporting scripts
+        * Script updates were in part informed by Claude-based analysis but all changes were actually made by a human
+    * All operating system updates as of 2026-07-05 have been applied
 * Update: 2025-10-10: Minor updates
     * Updated base Ubuntu to 24.04.3
     * Updated all Elastic Stack components to 9.1.5

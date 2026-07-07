@@ -25,24 +25,24 @@ The latest version of the VM itself is available using the links below:
 ## Latest Distribution Vitals
 
 * Basic details on the distribution
-    * VM is a Ubuntu 24.04.3 base with all OS updates as of 2025-10-10
-    * Includes v9.1.5 of all Elastic stack components
-    * Configuration files are from the "public/v20251010" branch of this Github repository
+    * VM is a Ubuntu 26.04 base with all OS updates as of 2026-07-05
+    * Includes v9.4.3 of all Elastic stack components
+    * Configuration files are from the "public/v20260706" branch of this Github repository
 * Metadata
     * x86 processor version
-        * Filename: `Public SOF-ELK x86 v20251010.7z`
-        * File size: `2,694,708,898` bytes
-        * MD5: `9e794d824fe48439a37b63eb34a8fa92`
-        * SHA256: `d176d4f1218271fb598c52b56cc5d3932ad11ea75f5b8f69da95e1a1d1a8b3d5`
+        * Filename: `Public SOF-ELK x86 v20260706.7z`
+        * File size: `3,316,465,678` bytes
+        * MD5: `03453eaf385c89ce3d401d1eea0f9467`
+        * SHA256: `fa370993a75494d47d5f5620f40478fa76956705ff6ab2b9d77f6b3784791271`
     * ARM processor version
-        * Filename: `Public SOF-ELK ARM v20251010.7z`
-        * File size: `2,500,605,767` bytes
-        * MD5: `0d6c3308414ccfb007fdd2ded81e8bc2`
-        * SHA256: `723cf93fbdae47eca1834ef8a541967b1c6367137fd748c15b1020a871ab6291`
+        * Filename: `Public SOF-ELK ARM v20260706.7z`
+        * File size: `3,080,954,670` bytes
+        * MD5: `30da80ea76cbd4963434e7937748e546`
+        * SHA256: `f9e26a9b1b0be939136d71130ccef9eba2cca3a14a84276e07893c13608f3e82`
 
 ## General Information
 
-* The VM was created with VMware Fusion v13.6.3 and ships with virtual hardware v21.
+* The VM was created with VMware Fusion version 26H1 and ships with virtual hardware v22.
     * If you're using an older version of VMware Workstation/Fusion/Player, you will likely need to convert the VM back to a previous version of the hardware.
     * Some VMware software provides this function via the GUI, or you may find the [free "VMware vCenter Converter" tool](https://www.vmware.com/products/cloud-infrastructure/converter) helpful.
 * The VM is deployed with the "NAT" network mode enabled
