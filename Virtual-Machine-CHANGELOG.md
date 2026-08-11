@@ -1,6 +1,8 @@
 This page includes major changes implemented with each new virtual machine release.  Most changes do not require a new virtual machine release, as they can often be added in-place with the built-in updater process.  However, system-level changes such as upgrades to major components, fundamental changes in the platform's setup, etc, will only be available with a new virtual machine.  Each new virtual machine released is paired with a git branch named `public/v*`, where `*` is the date of release.  For example: `public/v20251010`.
 
 * Update: (current, against v20260706 - dynamically applied with `sudo sof-elk_update.sh`)
+    * Most statistic fields on dashboards (source/dest IPs, etc) are now single-click filterable instead of requiring multiple steps/clicks
+    * Most statistic numbers numbers are now in "compacted" human-readable formats
     * GZIP FILES ARE HANDLED! Native .gz files can be placed in any `/logstash/*` location and they will be transparently handled just like native text files
     * Lots of changes to `sof-elk_clear.py`, which now once again properly handles reloading files from disk based on either filesystem glob or index specification
     * When running `sof-elk_update.sh`, logstash and filebeat are only restarted if their respective configuration files have been updated
